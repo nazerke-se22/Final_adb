@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Order Details</title>
+  <style>
+    body{font-family:Arial;margin:0;background:#f4f4f4}
+    header{background:#3cb371;color:white;padding:20px;text-align:center;font-size:24px}
+    .container{padding:20px}
+    .item{
+      background:white;
+      padding:15px;
+      margin-bottom:10px;
+      border-radius:10px;
+      box-shadow:0 2px 8px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+
+<body>
+
+<header>Order Details</header>
+
+<div class="container" id="orderBox">
+  Loading...
+</div>
+
+<script>
+
+const params = new URLSearchParams(window.location.search);
+const orderId = params.get('id');
+
+async function loadOrder(){
+
+  try{
+
+    const res = await fetch(`/orders/${orderId}`);
+    const order = await res.json();
+
+    const container = document.body;
+
+    if(!order){
+      container.innerHTML = "<p>Order not found</p>";
+      return;
+    }
+
+    let itemsHtml = '';
+
+    order.items.forEach(item => {
+      itemsHtml += `
+        <div style="margin-bottom:10px;">
+          <b>${item.name}</b><br>
+          Quantity: ${item.quantity}<br>
+          Price: $${item.price}
+        </div>
+      `;
+    });
+
+    document.body.innerHTML = `
+      <header style="
+        background:#3cb371;
+        color:white;
+        padding:25px;
+        font-size:26px;
+        text-align:center;
+        font-weight:bold;
+      ">
+        Order Details
+      </header>
+
+      <div style="
+        width:700px;
+        margin:50px auto;
+        background:white;
+        padding:30px;
+        border-radius:16px;
+        box-shadow:0 5px 15px rgba(0,0,0,0.1);
+      ">
+
+        <h2>Status: ${order.status}</h2>
+        <p>Total: $${order.totalAmount}</p>
+
+        <h3>Products:</h3>
+        ${itemsHtml}
+
+        <p><small>${new Date(order.createdAt).toLocaleString()}</small></p>
+
+        <button onclick="window.location.href='/my-orders.html'" style="
+          background:#3cb371;
+          color:white;
+          border:none;
+          padding:12px 20px;
+          border-radius:10px;
+          cursor:pointer;
+          font-size:16px;
+          margin-top:20px;
+        ">Back</button>
+
+      </div>
+    `;
+
+  }catch(err){
+    console.log(err);
+  }
+}
+
+loadOrder();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Profile</title>
+
+  <style>
+    body{
+      margin:0;
+      font-family: Arial;
+      background:#f4f4f4;
+    }
+
+    header{
+      background:#3cb371;
+      color:white;
+      padding:25px;
+      font-size:26px;
+      text-align:center;
+      font-weight:bold;
+    }
+
+    .profile-box{
+      width:500px;
+      margin:60px auto;
+      background:white;
+      padding:40px;
+      border-radius:16px;
+      box-shadow:0 5px 15px rgba(0,0,0,0.1);
+      text-align:center;
+    }
+
+    .title{
+      font-size:28px;
+      font-weight:bold;
+      margin-bottom:20px;
+    }
+
+    .info{
+      font-size:18px;
+      margin-bottom:30px;
+    }
+
+    .btn{
+      background:#3cb371;
+      color:white;
+      border:none;
+      padding:12px 25px;
+      border-radius:10px;
+      cursor:pointer;
+      font-size:16px;
+      margin:8px;
+    }
+
+    .btn:hover{
+      background:#2e9e5d;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<header>Food Store</header>
+
+<div class="profile-box">
+
+  <div class="title">My Profile</div>
+
+  <div class="info">
+    Email: <b id="email">Loading...</b>
+  </div>
+
+  <button class="btn" onclick="logout()">Logout</button>
+
+  <button class="btn" onclick="window.location.href='/'">
+    Back to shop
+  </button>
+
+</div>
+
+
+<script>
+const email = localStorage.getItem('userEmail');
+
+// если пользователь не залогинен — отправляем на login
+if(!email){
+  window.location.href = '/login.html';
+}
+
+// вывод email
+document.getElementById('email').innerText = email;
+
+
+// logout
+function logout(){
+  localStorage.removeItem('userId');
+  localStorage.removeItem('userEmail');
+  window.location.href = '/';
+}
+</script>
+
+</body>
+</html>

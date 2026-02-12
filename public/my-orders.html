@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Orders</title>
+
+  <style>
+    body{
+      margin:0;
+      font-family: Arial;
+      background:#f4f4f4;
+    }
+
+    header{
+      background:#3cb371;
+      color:white;
+      padding:25px;
+      font-size:26px;
+      text-align:center;
+      font-weight:bold;
+    }
+
+    .orders-box{
+      width:700px;
+      margin:50px auto;
+      background:white;
+      padding:30px;
+      border-radius:16px;
+      box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .order-card{
+      background:#fff;
+      padding:20px;
+      border-radius:14px;
+      margin-bottom:20px;
+      box-shadow:0 4px 12px rgba(0,0,0,0.08);
+      cursor:pointer;
+      transition:0.2s;
+    }
+
+    .order-card:hover{
+      transform:scale(1.02);
+    }
+
+    .btn{
+      background:#3cb371;
+      color:white;
+      border:none;
+      padding:12px 20px;
+      border-radius:10px;
+      cursor:pointer;
+      font-size:16px;
+      margin-top:20px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>My Orders</header>
+
+<div class="orders-box" id="orders">
+  Loading orders...
+</div>
+
+<div style="text-align:center">
+  <button class="btn" onclick="window.location.href='/'">
+    Back to shop
+  </button>
+</div>
+
+<script>
+
+const userId = localStorage.getItem('userId');
+
+if(!userId){
+  window.location.href = '/login.html';
+}
+
+/* LOAD ORDERS */
+async function loadOrders(){
+
+  try{
+
+    const res = await fetch(`/orders/my?userId=${userId}`);
+    const orders = await res.json();
+
+    const container = document.getElementById('orders');
+
+    if(!orders.length){
+      container.innerHTML = '<p>No orders yet</p>';
+      return;
+    }
+
+    container.innerHTML = '';
+
+    orders.forEach(order => {
+
+      container.innerHTML += `
+        <div class="order-card" onclick="openOrder('${order._id}')">
+          <h3>Order</h3>
+          <p>Status: ${order.status}</p>
+          <p>Total: $${order.totalAmount}</p>
+          <p>Date: ${new Date(order.createdAt).toLocaleString()}</p>
+        </div>
+      `;
+
+    });
+
+  }catch(err){
+    console.log(err);
+  }
+}
+
+/* OPEN ORDER DETAILS */
+function openOrder(id){
+  window.location.href = `/order-details.html?id=${id}`;
+}
+
+loadOrders();
+
+</script>
+
+</body>
+</html>
